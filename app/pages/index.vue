@@ -2,6 +2,46 @@
 import '@fontsource-variable/bricolage-grotesque'
 import '~/assets/css/landing.css'
 
+const introVisible = ref(false)
+const introPhase = ref<'falling' | 'lining-up'>('falling')
+const introLetters = Array.from('Pippis Hule')
+const introSkipButton = ref<HTMLButtonElement | null>(null)
+let lineUpTimer: number | undefined
+let finishTimer: number | undefined
+
+function finishIntro() {
+  introVisible.value = false
+  window.sessionStorage.setItem('pippishule-intro-seen', 'true')
+  nextTick(() => document.getElementById('indhold')?.focus())
+}
+
+onMounted(async () => {
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || window.sessionStorage.getItem('pippishule-intro-seen') === 'true'
+  ) {
+    return
+  }
+
+  introVisible.value = true
+  await nextTick()
+  introSkipButton.value?.focus()
+
+  lineUpTimer = window.setTimeout(() => {
+    introPhase.value = 'lining-up'
+    finishTimer = window.setTimeout(finishIntro, 1100)
+  }, 2900)
+})
+
+onUnmounted(() => {
+  if (lineUpTimer) {
+    window.clearTimeout(lineUpTimer)
+  }
+  if (finishTimer) {
+    window.clearTimeout(finishTimer)
+  }
+})
+
 useSeoMeta({
   title: 'Pippis Hule – Terapi for børn og unge',
   description: 'Pippis Hule er et sted for børn og unge. Læs om terapi og samtaler, og få svar på spørgsmål om at komme i gang.',
@@ -71,9 +111,47 @@ const questions = [
 
 <template>
   <div id="top" class="site">
-    <a class="skip-link" href="#indhold">Gå til indhold</a>
+    <div v-if="introVisible" class="intro-overlay">
+      <div class="intro-scene" :class="`is-${introPhase}`" aria-hidden="true">
+        <svg class="intro-waterfall" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="waterfall-flow" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#9be5df" stop-opacity=".24" />
+              <stop offset=".48" stop-color="#e0fff8" stop-opacity=".86" />
+              <stop offset="1" stop-color="#72c6cf" stop-opacity=".28" />
+            </linearGradient>
+            <radialGradient id="waterfall-pool">
+              <stop offset="0" stop-color="#9de9dc" stop-opacity=".78" />
+              <stop offset="1" stop-color="#3d9b9d" stop-opacity=".15" />
+            </radialGradient>
+          </defs>
+          <path class="intro-cliff" d="M0 0h430l28 105-54 66 44 91-50 86 43 112-66 87 27 101L0 690z" />
+          <path class="intro-cliff intro-cliff-right" d="M1440 0h-400l-31 93 48 92-58 72 39 106-53 93 48 97-37 137 36 80h408z" />
+          <path class="intro-water" d="M467 0c-22 135 45 184 4 303s52 177 23 286 35 132 55 190h336c10-86 63-147 30-249s55-183 14-293 24-164-5-237z" />
+          <path class="intro-stream" d="M535-20c-4 126 36 202 7 305s29 170 15 267 30 134 52 235" />
+          <path class="intro-stream intro-stream-two" d="M760-20c-13 139 40 193 22 311s20 175 7 260 40 145 47 228" />
+          <ellipse class="intro-pool" cx="720" cy="750" rx="480" ry="118" />
+          <path class="intro-ripple" d="M384 758c86-34 154-31 238 0s158 33 246-1 144-29 208 1" />
+          <path class="intro-ripple intro-ripple-two" d="M474 798c67-20 112-17 172 2s129 19 196-2 108-18 159 0" />
+        </svg>
+        <div class="intro-wordmark">
+          <span
+            v-for="(letter, index) in introLetters"
+            :key="index"
+            class="intro-letter"
+            :class="[`intro-letter-${index}`, { 'intro-letter-space': letter === ' ' }]"
+          >{{ letter === ' ' ? '\u00a0' : letter }}</span>
+        </div>
+        <p class="intro-caption">Et sted at lande</p>
+      </div>
+      <button ref="introSkipButton" class="intro-skip" type="button" @click="finishIntro">
+        Spring intro over
+      </button>
+    </div>
 
-    <header class="site-header">
+    <a class="skip-link" href="#indhold" :inert="introVisible">Gå til indhold</a>
+
+    <header class="site-header" :inert="introVisible">
       <div class="container header-content">
         <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true"></span>
@@ -88,7 +166,7 @@ const questions = [
       </div>
     </header>
 
-    <main id="indhold" tabindex="-1">
+    <main id="indhold" tabindex="-1" :inert="introVisible">
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-content">
           <div>
@@ -165,7 +243,7 @@ const questions = [
       </section>
     </main>
 
-    <footer class="container site-footer">
+    <footer class="container site-footer" :inert="introVisible">
       <span>Pippis Hule</span>
       <a href="#top">Til toppen <span aria-hidden="true">↑</span></a>
     </footer>
