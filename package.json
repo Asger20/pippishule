@@ -13,6 +13,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "firebase": "^13.4.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47",
