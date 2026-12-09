@@ -176,7 +176,7 @@ const questions = [
               Hos Pippis Hule kan du tale om det, der fylder i skolen, derhjemme eller indeni.
             </p>
             <a class="button button-primary" href="#samtaler">
-              Se, hvem vi er her for <span aria-hidden="true">↓</span>
+              Jeg kan hjælpe med <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
