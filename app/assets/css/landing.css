@@ -353,7 +353,26 @@ body {
 }
 
 .hero-content {
-  max-inline-size: 52rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-inline-size: 74rem;
+}
+
+.hero-photo {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.75rem 4.5rem 1.75rem 1.75rem;
+  background: #d9c5f3;
+  box-shadow: 0.55rem 0.55rem 0 #d9c5f3;
+}
+
+.hero-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 
 .eyebrow {
@@ -572,6 +591,9 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hero-photo {
+    max-inline-size: 40rem;
+  }
 }
 
 @media (max-width: 39rem) {
@@ -588,6 +610,10 @@ body {
   .button-outline {
     min-block-size: 2.25rem;
     padding: 0.45rem 0.75rem;
+  }
+
+  .hero-photo {
+    border-start-end-radius: 3rem;
   }
 
   .audience-grid,

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import '@fontsource-variable/bricolage-grotesque'
 import '~/assets/css/landing.css'
+import flowerFieldImage from '~/assets/images/blomstermark.jpg'
 
 const introVisible = ref(false)
 const introPhase = ref<'falling' | 'lining-up'>('falling')
@@ -179,6 +180,15 @@ const questions = [
               Jeg kan hjælpe med <span aria-hidden="true">↓</span>
             </a>
           </div>
+          <figure class="hero-photo">
+            <img
+              :src="flowerFieldImage"
+              alt="Farverig blomstermark med orange, røde, lilla og hvide blomster"
+              width="1600"
+              height="1067"
+              fetchpriority="high"
+            >
+          </figure>
         </div>
       </section>
 
