@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import '@fontsource-variable/bricolage-grotesque'
 import '~/assets/css/landing.css'
-import conversationImage from '~/assets/images/samtale-i-hulen.webp'
 
 useSeoMeta({
   title: 'Pippis Hule – Terapi for børn og unge',
@@ -102,14 +101,6 @@ const questions = [
               Se, hvem vi er her for <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <img
-            class="hero-image"
-            :src="conversationImage"
-            alt=""
-            width="1280"
-            height="960"
-            fetchpriority="high"
-          >
         </div>
       </section>
 

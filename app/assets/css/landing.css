@@ -154,9 +154,7 @@ body {
 }
 
 .hero-content {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  max-inline-size: 52rem;
 }
 
 .eyebrow {
@@ -189,15 +187,6 @@ body {
   max-inline-size: 35ch;
   margin: 1.4rem 0 1.5rem;
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-}
-
-.hero-image {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: 1.75rem 4.5rem 1.75rem 1.75rem;
-  background: #f6bc9e;
-  box-shadow: 0.55rem 0.55rem 0 #d9c5f3;
 }
 
 .section {
@@ -384,9 +373,6 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-image {
-    max-inline-size: 40rem;
-  }
 }
 
 @media (max-width: 39rem) {
@@ -403,10 +389,6 @@ body {
   .button-outline {
     min-block-size: 2.25rem;
     padding: 0.45rem 0.75rem;
-  }
-
-  .hero-image {
-    border-start-end-radius: 3rem;
   }
 
   .audience-grid,
